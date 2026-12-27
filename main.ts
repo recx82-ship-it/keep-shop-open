@@ -6,6 +6,10 @@ import { fileURLToPath } from "node:url";
 // exchange; it is saved beside this program as guest-book.txt.
 const here = dirname(fileURLToPath(import.meta.url));
 
+// Reading and validation stay together so the entry text
+// is checked exactly once, before anything is written.
+// A short or oversized book should fail loudly here
+// rather than produce a partial or invalid submission.
 function loadGuestBook(path: string): string {
   const book = readFileSync(path, "utf8").trim();
   if (book.length < 1 || book.length > 1000) {
